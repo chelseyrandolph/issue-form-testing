@@ -44,7 +44,7 @@ body:
   - type: checkboxes
     id: components_impacted
     attributes:
-      label: " "
+      label: test
       options:
         - label: Address Validation API
         - label: Appealable Issues API
