@@ -1,0 +1,99 @@
+name: Create Statuspage Incident
+
+description: Create a Statuspage incident for impacted VA APIs.
+
+title: "[Incident - Used for GitHub Issue ONLY]"
+
+labels:
+  - create-incident
+
+body:
+  - type: dropdown
+    id: incident_template
+    attributes:
+      label: Incident Type
+      options:
+        - outage
+        - partial outage
+        - degraded-performance
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: IncidentStatus
+      options:
+        - investigating
+        - identified
+        - monitoring
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: all_apis_impacted
+    attributes:
+      label: Select APIs Impacted
+      options:
+        - label: All APIs
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+
+  - type: checkboxes
+    id: components_impacted
+    attributes:
+      label: " "
+      options:
+        - label: Address Validation API
+        - label: Appealable Issues API
+        - label: Appeals Status API
+        - label: Benefits Claims API - v1
+        - label: Benefits Claims API - v2
+        - label: Benefits Documents API
+        - label: Benefits Intake API
+        - label: Benefits Reference Data API
+        - label: Clinical Health API (FHIR) - v1
+        - label: Community Care Eligibility API
+        - label: Decision Reviews API
+        - label: Direct Deposit Management API
+        - label: Education Benefits API
+        - label: Guaranty Remittance API
+        - label: Health Care Costs and Coverage API
+        - label: Higher-Level Reviews API (Internal Only)
+        - label: Legacy Appeals API
+        - label: Loan Guaranty API
+        - label: Loan Review API
+        - label: Patient Health API (FHIR)
+        - label: VA Facilities API
+        - label: VA Forms API
+        - label: VA Letter Generator API
+        - label: Veteran Confirmation API
+        - label: Veteran Service History and Eligibility API
+
+  - type: checkboxes
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - label: Sandbox Environment
+        - label: Production Environment
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        # FOR QUOKKA TEAM USE ONLY
+        ---
+
+  - type: checkboxes
+    id: testing
+    attributes:
+      label: Testing Environment
+      description: Select this only when testing Statuspage functionality. 
+        Testing will use the test Statuspage and will not create a real incident
+        or send a Slack notification.
+      options:
+        - label: "Enable testing environment."

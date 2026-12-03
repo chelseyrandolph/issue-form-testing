@@ -1,0 +1,37 @@
+name: "Delete maintenance window"
+description: "Delete an existing scheduled maintenance window"
+title: "[Delete Maintenance]"
+labels: ["delete-scheduled-maintenance"]
+
+body:
+
+  - type: input
+    id: maintenance_id
+    attributes:
+      label: "Maintenance ID"
+      description: "Enter the maintenance ID for the maintenance you want to delete. This is located in the Statuspage channel message for the maintenance."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: "Reason"
+      description: "Why is this maintenance being deleted?"
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        # FOR QUOKKA TEAM USE ONLY
+        ---
+
+  - type: checkboxes
+    id: testing
+    attributes:
+      label: Testing Environment
+      description: Select this only when testing Statuspage functionality. Testing will use the test Statuspage and will not delete a real maintenance or send a Slack notification.
+      options:
+        - label: "Enable testing environment."

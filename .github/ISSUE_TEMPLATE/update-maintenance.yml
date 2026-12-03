@@ -1,0 +1,258 @@
+name: "Update Maintenance Window"
+description: "Update an existing scheduled maintenance window"
+title: "[Update Maintenance]: SYSTEM_NAME_HERE"
+labels: ["update-maintenance"]
+assignees:
+  - department-of-veterans-affairs/lighthouse-quokka
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Update Scheduled Maintenance
+
+        Use this form to update an existing scheduled maintenance window on Lighthouse Statuspage.
+
+  - type: input
+    id: maintenance_id
+    attributes:
+      label: "Maintenance ID"
+      description: "Enter the Statuspage maintenance ID for the maintenance you want
+        to update. This is available in the Statuspage channel message."
+      placeholder: "e.g. abc123xyz"
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+
+        Select only the fields that need to be changed.
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: "Severity"
+      description: "Updated severity, if changing."
+      options:
+        - "No Change"
+        - "Outage"
+        - "Intermittent Delays"
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ### Updated Start Date/Time
+
+  - type: input
+    id: start_date
+    attributes:
+      label: "Start Date"
+      description: "If changing the start date, enter the full date in MM/DD/YYYY
+        format (example: 10/23/2026). Leave blank to keep the existing start date."
+      placeholder: "MM/DD/YYYY"
+
+  - type: dropdown
+    id: start_hour
+    attributes:
+      label: "Start Hour"
+      options:
+        - "No Change"
+        - "01"
+        - "02"
+        - "03"
+        - "04"
+        - "05"
+        - "06"
+        - "07"
+        - "08"
+        - "09"
+        - "10"
+        - "11"
+        - "12"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: start_minute
+    attributes:
+      label: "Start Minute"
+      options:
+        - "No Change"
+        - "00"
+        - "05"
+        - "10"
+        - "15"
+        - "20"
+        - "25"
+        - "30"
+        - "35"
+        - "40"
+        - "45"
+        - "50"
+        - "55"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: start_ampm
+    attributes:
+      label: "Start AM/PM"
+      options:
+        - "No Change"
+        - "AM"
+        - "PM"
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+
+        ### Updated End Date/Time
+
+  - type: input
+    id: end_date
+    attributes:
+      label: "End Date"
+      description: "If changing the end date, enter the full date in MM/DD/YYYY format
+        (example: 10/24/2026). Leave blank to keep the existing end date."
+      placeholder: "MM/DD/YYYY"
+
+  - type: dropdown
+    id: end_hour
+    attributes:
+      label: "End Hour"
+      options:
+        - "No Change"
+        - "01"
+        - "02"
+        - "03"
+        - "04"
+        - "05"
+        - "06"
+        - "07"
+        - "08"
+        - "09"
+        - "10"
+        - "11"
+        - "12"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: end_minute
+    attributes:
+      label: "End Minute"
+      options:
+        - "No Change"
+        - "00"
+        - "05"
+        - "10"
+        - "15"
+        - "20"
+        - "25"
+        - "30"
+        - "35"
+        - "40"
+        - "45"
+        - "50"
+        - "55"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: end_ampm
+    attributes:
+      label: "End AM/PM"
+      options:
+        - "No Change"
+        - "AM"
+        - "PM"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: components_impacted
+    attributes:
+      label: "API(s) affected"
+      description: >
+        To update the impacted APIs, select all APIs affected by this maintenance.
+        Leave unchecked if the impacted APIs should not change from the original submission.
+      options:
+        - label: Address Validation API
+        - label: Appealable Issues API
+        - label: Appeals Status API
+        - label: Benefits Claims API - v1
+        - label: Benefits Claims API - v2
+        - label: Benefits Documents API
+        - label: Benefits Intake API
+        - label: Benefits Reference Data API
+        - label: Clinical Health API (FHIR) - v1
+        - label: Community Care Eligibility API
+        - label: Decision Reviews API
+        - label: Direct Deposit Management API
+        - label: Education Benefits API
+        - label: Guaranty Remittance API
+        - label: Health Care Costs and Coverage API
+        - label: Higher-Level Reviews API (Internal Only)
+        - label: Legacy Appeals API
+        - label: Loan Guaranty API
+        - label: Loan Review API
+        - label: Patient Health API (FHIR)
+        - label: VA Facilities API
+        - label: VA Forms API
+        - label: VA Letter Generator API
+        - label: Veteran Confirmation API
+        - label: Veteran Service History and Eligibility API
+  - type: checkboxes
+    id: aca_endpoint
+    attributes:
+      label: "Veteran Service History and Eligibility API ONLY: if ACA endpoint is
+        impacted."
+      description: "Select this only if the ACA endpoint should be shown as impacted
+        in the Statuspage message."
+      options:
+        - label: "ACA endpoint is impacted for this outage. (Will display in Statuspage
+            message)"
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: "Environment"
+      description: "Updated environment, if changing."
+      options:
+        - "No Change"
+        - "Sandbox Environment"
+        - "Production Environment"
+    validations:
+      required: true
+
+  - type: input
+    id: requested_by
+    attributes:
+      label: "Requested by:"
+      description: "Enter a name or team."
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        # FOR QUOKKA TEAM USE ONLY
+        ---
+
+  - type: checkboxes
+    id: testing
+    attributes:
+      label: Testing Environment
+      description: Select this only when testing Statuspage functionality. 
+        Testing will use the test Statuspage and will not update a real 
+        production maintenance or send a Slack notification.
+      options:
+        - label: "Enable testing environment."
