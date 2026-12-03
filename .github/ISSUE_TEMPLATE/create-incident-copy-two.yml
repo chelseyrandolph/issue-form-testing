@@ -39,8 +39,7 @@ body:
 
   - type: markdown
     attributes:
-      value: |
-        ---
+      value: ---
 
   - type: checkboxes
     id: components_impacted
