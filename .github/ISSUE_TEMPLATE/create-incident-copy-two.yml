@@ -37,14 +37,10 @@ body:
       options:
         - label: All APIs
 
-  - type: markdown
-    attributes:
-      value: ---
-
   - type: checkboxes
     id: components_impacted
     attributes:
-      label: test
+      label: _____________________________
       options:
         - label: Address Validation API
         - label: Appealable Issues API
