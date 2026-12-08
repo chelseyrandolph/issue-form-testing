@@ -12,6 +12,10 @@ body:
     id: incident_template
     attributes:
       label: Incident Type
+      description: |
+        - **Outage:** The affected API or endpoint is unavailable. Consumers cannot complete requests.
+        - **Partial outage:** The affected API or endpoint remains available, but a specific operation is unavailable or a group of consumers cannot complete requests.
+        - **Degraded performance:** The affected API or endpoint remains available, but responses are slow, intermittent, or unreliable. 
       options:
         - outage
         - partial outage
@@ -22,7 +26,11 @@ body:
   - type: dropdown
     id: status
     attributes:
-      label: IncidentStatus
+      label: Incident Status
+      description: |
+        - **Investigating:** The team is investigating the issue and has yet to confirm the cause.
+        - **Identified:** The team has confirmed the cause and is working on a fix or mitigation.
+        - **Monitoring:** The team has applied a fix or mitigation and is verifying that the affected service is recovering. 
       options:
         - investigating
         - identified
@@ -34,6 +42,7 @@ body:
     id: all_apis_impacted
     attributes:
       label: Select APIs Impacted
+      description: Select all APIs impacted by this incident.
       options:
         - label: All APIs
 
