@@ -1,4 +1,4 @@
-name: Create Incident Copy One
+name: Create Statuspage Incident
 
 description: Create a Statuspage incident for impacted VA APIs.
 
@@ -12,6 +12,12 @@ body:
     id: incident_template
     attributes:
       label: Incident Type
+      description: |
+        Select the incident type that best describes the impact to consumers.
+
+        - **Outage:** The affected API or endpoint is unavailable. Consumers cannot successfully complete requests.
+        - **Partial outage:** The affected API or endpoint is still available, but specific operations or groups of consumers are unable to complete requests.
+        - **Degraded performance:** The affected API or endpoint is available, but responses are slow, intermittent, or unreliable.
       options:
         - outage
         - partial outage
@@ -22,7 +28,13 @@ body:
   - type: dropdown
     id: status
     attributes:
-      label: IncidentStatus
+      label: Incident Status
+      description: |
+        Select the current status of the incident.
+
+        - **Investigating:** The team is investigating the issue and has not yet confirmed the cause.
+        - **Identified:** The team has identified the cause and is working on a fix or mitigation.
+        - **Monitoring:** A fix or mitigation has been applied, and the team is monitoring the service to verify recovery.
       options:
         - investigating
         - identified
@@ -33,49 +45,48 @@ body:
   - type: checkboxes
     id: all_apis_impacted
     attributes:
-      label: All APIs Impacted
+      label: Select APIs Impacted
+      description: Select this option if all APIs are impacted.
       options:
         - label: All APIs
 
-  - type: dropdown
+  - type: checkboxes
     id: components_impacted
     attributes:
-      label: Which APIs does this request affect?
-      description: Select all that apply.
-      multiple: true
+      label: Individual APIs
+      description: Select each individual API impacted by the incident.
       options:
-        - Address Validation API
-        - Appealable Issues API
-        - Appeals Status API
-        - Benefits Claims API - v1
-        - Benefits Claims API - v2
-        - Benefits Documents API
-        - Benefits Intake API
-        - Benefits Reference Data API
-        - Clinical Health API (FHIR) - v1
-        - Community Care Eligibility API
-        - Decision Reviews API
-        - Direct Deposit Management API
-        - Education Benefits API
-        - Guaranty Remittance API
-        - Health Care Costs and Coverage API
-        - Higher-Level Reviews API (Internal Only)
-        - Legacy Appeals API
-        - Loan Guaranty API
-        - Loan Review API
-        - Patient Health API (FHIR)
-        - VA Facilities API
-        - VA Forms API
-        - VA Letter Generator API
-        - Veteran Confirmation API
-        - Veteran Service History and Eligibility API
-    validations:
-      required: true
+        - label: Address Validation API
+        - label: Appealable Issues API
+        - label: Appeals Status API
+        - label: Benefits Claims API - v1
+        - label: Benefits Claims API - v2
+        - label: Benefits Documents API
+        - label: Benefits Intake API
+        - label: Benefits Reference Data API
+        - label: Clinical Health API (FHIR) - v1
+        - label: Community Care Eligibility API
+        - label: Decision Reviews API
+        - label: Direct Deposit Management API
+        - label: Education Benefits API
+        - label: Guaranty Remittance API
+        - label: Health Care Costs and Coverage API
+        - label: Higher-Level Reviews API (Internal Only)
+        - label: Legacy Appeals API
+        - label: Loan Guaranty API
+        - label: Loan Review API
+        - label: Patient Health API (FHIR)
+        - label: VA Facilities API
+        - label: VA Forms API
+        - label: VA Letter Generator API
+        - label: Veteran Confirmation API
+        - label: Veteran Service History and Eligibility API
 
   - type: checkboxes
     id: environment
     attributes:
       label: Environment
+      description: Select each environment impacted by the incident.
       options:
         - label: Sandbox Environment
         - label: Production Environment
@@ -91,8 +102,10 @@ body:
     id: testing
     attributes:
       label: Testing Environment
-      description: Select this only when testing Statuspage functionality.
-        Testing will use the test Statuspage and will not create a real incident
-        or send a Slack notification.
+      description: |
+        Select this option only when testing Statuspage functionality.
+
+        Testing uses the test Statuspage and does not create a production
+        incident or send a Slack notification.
       options:
-        - label: "Enable testing environment."
+        - label: Enable testing environment.
