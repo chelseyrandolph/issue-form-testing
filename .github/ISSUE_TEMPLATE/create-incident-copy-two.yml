@@ -2,7 +2,6 @@ name: Create Incident Copy Two
 
 description: Create a Statuspage incident for impacted VA APIs.
 
-
 labels:
   - create-incident
 
@@ -14,7 +13,7 @@ body:
       description: |
         - **Outage:** The affected API or endpoint is unavailable. Consumers cannot complete requests.
         - **Partial outage:** The affected API or endpoint remains available, but a specific operation is unavailable or a group of consumers cannot complete requests.
-        - **Degraded performance:** The affected API or endpoint remains available, but responses are slow, intermittent, or unreliable. 
+        - **Degraded performance:** The affected API or endpoint remains available, but responses are slow, intermittent, or unreliable.
       options:
         - outage
         - partial outage
@@ -29,7 +28,7 @@ body:
       description: |
         - **Investigating:** The team is investigating the issue and has yet to confirm the cause.
         - **Identified:** The team has confirmed the cause and is working on a fix or mitigation.
-        - **Monitoring:** The team has applied a fix or mitigation and is verifying that the affected service is recovering. 
+        - **Monitoring:** The team has applied a fix or mitigation and is verifying that the affected service is recovering.
       options:
         - investigating
         - identified
@@ -44,6 +43,20 @@ body:
   #     description: Select this option if all APIs are impacted.
   #     options:
   #       - label: All APIs
+
+  # MARKDOWN WITH FOOTNOTES:
+  - type: markdown
+    attributes:
+      value: |
+        This is the first footnote link[^1].
+        This is the second footnote link[^2].
+        This is the third footnote link[^note].
+        [^1]: This is the first footnote.
+        [^2]: This is the second footnote. It's a multi-line footnote.
+          Newlines should be indented with 2 spaces.
+        [^note]: This is the third footnote. It's a named footnote that
+          renders with numbers just like simple footnotes do, but the
+          name allows for easier identification and linking.
 
   - type: checkboxes
     id: components_impacted
