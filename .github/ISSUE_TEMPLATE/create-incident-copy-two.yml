@@ -37,21 +37,22 @@ body:
     validations:
       required: true
 
-  - type: checkboxes
-    id: all_apis_impacted
-    attributes:
-      label: Select APIs Impacted
-      description: Select this option if all APIs are impacted.
-      options:
-        - label: All APIs
+  # - type: checkboxes
+  #   id: all_apis_impacted
+  #   attributes:
+  #     label: Select APIs Impacted
+  #     description: Select this option if all APIs are impacted.
+  #     options:
+  #       - label: All APIs
 
   - type: checkboxes
     id: components_impacted
     attributes:
-      label: Individual APIs
-      description: Select each individual API impacted by the incident.
+      label: Impacted APIs
+      description: Select the APIs impacted by this incident.
       options:
-        - label: Address Validation API
+      - label: Address Validation API
+        - label: **All APIs**
         - label: Appealable Issues API
         - label: Appeals Status API
         - label: Benefits Claims API - v1
