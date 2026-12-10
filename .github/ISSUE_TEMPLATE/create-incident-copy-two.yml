@@ -51,7 +51,7 @@ body:
       label: Impacted APIs
       description: Select the APIs impacted by this incident.
       options:
-        - label: **All APIs**
+        - label: "**All APIs**"
         - label: Address Validation API
         - label: Appealable Issues API
         - label: Appeals Status API
