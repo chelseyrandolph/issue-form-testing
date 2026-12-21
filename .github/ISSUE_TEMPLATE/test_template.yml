@@ -12,11 +12,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        **GitHub Ticket Title**
-
-        Enter a temporary title for this GitHub ticket. The workflow will automatically update it after submission. This title will not be displayed to consumers.
-
-        **Example:** CDW downstream data outage
+        *Enter a temporary title for this GitHub ticket. The workflow will automatically update it after submission. This title will not be displayed to consumers.*
+        *Example: CDW downstream data outage*
 
   - type: checkboxes
     id: components_impacted
